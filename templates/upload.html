@@ -55,18 +55,20 @@
                     {% if not edit_mode %}
                     <div class="mb-4">
                         <label for="file" class="form-label fw-medium">CSV File</label>
-                        <div class="upload-area border border-2 border-dashed rounded-3 p-4 text-center bg-light">
+                        <div class="upload-area border border-2 border-dashed rounded-3 p-4 text-center bg-light" onclick="document.getElementById('file').click();">
                             <i data-feather="upload-cloud" class="text-muted mb-3" style="width: 48px; height: 48px;"></i>
                             <h6 class="mb-2">Drop your CSV file here or click to browse</h6>
                             <p class="text-muted small mb-3">Supports .csv files up to 16MB</p>
-                            <input type="file" 
-                                   class="form-control" 
-                                   id="file" 
-                                   name="file" 
-                                   accept=".csv"
-                                   required>
+                            <p class="text-muted small mb-0" id="file-info">No file selected</p>
                         </div>
-                        <div class="form-text">
+                        <input type="file" 
+                               class="d-none" 
+                               id="file" 
+                               name="file" 
+                               accept=".csv"
+                               required
+                               onchange="updateFileInfo(this)">
+                        <div class="form-text mt-2">
                             <i data-feather="file-text" class="me-1"></i>
                             Select a CSV file containing your 10x30 matrix data
                         </div>
@@ -116,16 +118,25 @@
 
 {% block scripts %}
 <script>
+function updateFileInfo(input) {
+    const fileInfo = document.getElementById('file-info');
+    if (input.files && input.files[0]) {
+        const file = input.files[0];
+        const fileName = file.name;
+        const fileSize = (file.size / 1024).toFixed(1) + ' KB';
+        fileInfo.innerHTML = `<span class="text-success"><i data-feather="check-circle" class="me-1"></i>${fileName} (${fileSize})</span>`;
+        feather.replace();
+    } else {
+        fileInfo.innerHTML = 'No file selected';
+    }
+}
+
 document.addEventListener('DOMContentLoaded', function() {
     const fileInput = document.getElementById('file');
     const uploadArea = document.querySelector('.upload-area');
     
     if (fileInput && uploadArea) {
         // Drag and drop functionality
-        uploadArea.addEventListener('click', function() {
-            fileInput.click();
-        });
-        
         uploadArea.addEventListener('dragover', function(e) {
             e.preventDefault();
             uploadArea.classList.add('border-primary', 'bg-primary', 'bg-opacity-10');
@@ -143,27 +154,9 @@ document.addEventListener('DOMContentLoaded', function() {
             const files = e.dataTransfer.files;
             if (files.length > 0) {
                 fileInput.files = files;
-                updateFileDisplay();
+                updateFileInfo(fileInput);
             }
         });
-        
-        fileInput.addEventListener('change', updateFileDisplay);
-        
-        function updateFileDisplay() {
-            const file = fileInput.files[0];
-            if (file) {
-                const fileName = file.name;
-                const fileSize = (file.size / 1024).toFixed(1) + ' KB';
-                
-                uploadArea.innerHTML = `
-                    <i data-feather="file-text" class="text-success mb-3" style="width: 48px; height: 48px;"></i>
-                    <h6 class="mb-2 text-success">File Selected</h6>
-                    <p class="text-muted small mb-0">${fileName} (${fileSize})</p>
-                `;
-                
-                feather.replace();
-            }
-        }
     }
 });
 </script>
