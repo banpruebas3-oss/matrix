@@ -1,0 +1,186 @@
+{% extends "base.html" %}
+
+{% block title %}All Matrices - CSV Matrix Analyzer{% endblock %}
+
+{% block content %}
+<div class="row">
+    <!-- Page Header -->
+    <div class="col-12 mb-4">
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+            <div>
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item"><a href="{{ url_for('index') }}">Dashboard</a></li>
+                        <li class="breadcrumb-item active">All Matrices</li>
+                    </ol>
+                </nav>
+                <h1 class="h2 mb-1">All Matrices</h1>
+                <p class="text-muted mb-0">Manage and analyze your uploaded matrices</p>
+            </div>
+            <a href="{{ url_for('upload_matrix') }}" class="btn btn-primary">
+                <i data-feather="plus" class="me-1"></i>
+                Upload Matrix
+            </a>
+        </div>
+    </div>
+</div>
+
+{% if matrices %}
+<div class="row mb-3">
+    <div class="col-12">
+        <!-- Sorting Controls -->
+        <div class="card border-0 shadow-sm">
+            <div class="card-body py-3">
+                <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+                    <div class="d-flex align-items-center gap-3 flex-wrap">
+                        <span class="text-muted small">Sort by:</span>
+                        <div class="btn-group" role="group">
+                            <a href="{{ url_for('matrix_list', sort='name', order='asc') }}" 
+                               class="btn btn-sm {{ 'btn-primary' if current_sort == 'name' and current_order == 'asc' else 'btn-outline-primary' }}">
+                                Name (A-Z)
+                            </a>
+                            <a href="{{ url_for('matrix_list', sort='name', order='desc') }}" 
+                               class="btn btn-sm {{ 'btn-primary' if current_sort == 'name' and current_order == 'desc' else 'btn-outline-primary' }}">
+                                Name (Z-A)
+                            </a>
+                            <a href="{{ url_for('matrix_list', sort='upload_date', order='desc') }}" 
+                               class="btn btn-sm {{ 'btn-primary' if current_sort == 'upload_date' and current_order == 'desc' else 'btn-outline-primary' }}">
+                                Newest
+                            </a>
+                            <a href="{{ url_for('matrix_list', sort='upload_date', order='asc') }}" 
+                               class="btn btn-sm {{ 'btn-primary' if current_sort == 'upload_date' and current_order == 'asc' else 'btn-outline-primary' }}">
+                                Oldest
+                            </a>
+                        </div>
+                    </div>
+                    <div class="text-muted small">
+                        <i data-feather="grid" class="me-1"></i>
+                        {{ matrices|length }} matri{{ 'x' if matrices|length == 1 else 'ces' }}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Matrices Grid -->
+<div class="row">
+    {% for matrix in matrices %}
+    <div class="col-lg-4 col-md-6 mb-4">
+        <div class="card border-0 shadow-sm h-100 matrix-card">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-start mb-3">
+                    <div class="bg-primary bg-opacity-10 rounded-3 p-2">
+                        <i data-feather="grid" class="text-primary"></i>
+                    </div>
+                    <div class="dropdown">
+                        <button class="btn btn-sm btn-outline-secondary" type="button" data-bs-toggle="dropdown">
+                            <i data-feather="more-horizontal"></i>
+                        </button>
+                        <ul class="dropdown-menu">
+                            <li>
+                                <a class="dropdown-item" href="{{ url_for('matrix_detail', matrix_id=matrix.id) }}">
+                                    <i data-feather="eye" class="me-2"></i>
+                                    View Details
+                                </a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item" href="{{ url_for('edit_matrix', matrix_id=matrix.id) }}">
+                                    <i data-feather="edit-3" class="me-2"></i>
+                                    Edit
+                                </a>
+                            </li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li>
+                                <form method="POST" action="{{ url_for('delete_matrix', matrix_id=matrix.id) }}" class="d-inline">
+                                    <button type="submit" class="dropdown-item text-danger" onclick="return confirm('Are you sure you want to move this matrix to trash?')">
+                                        <i data-feather="trash-2" class="me-2"></i>
+                                        Delete
+                                    </button>
+                                </form>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <h5 class="card-title mb-2">{{ matrix.name }}</h5>
+                
+                <div class="row g-2 mb-3">
+                    <div class="col-6">
+                        <div class="text-center p-2 bg-light rounded">
+                            <div class="h6 mb-0 text-primary">30×10</div>
+                            <div class="small text-muted">Dimensions</div>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="text-center p-2 bg-light rounded">
+                            <div class="h6 mb-0 text-success">300</div>
+                            <div class="small text-muted">Values</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="mb-3">
+                    <div class="small text-muted">
+                        <i data-feather="upload" class="me-1"></i>
+                        Uploaded: {{ matrix.upload_date.strftime('%Y-%m-%d') }}
+                    </div>
+                    {% if matrix.update_date != matrix.upload_date %}
+                    <div class="small text-muted">
+                        <i data-feather="edit-3" class="me-1"></i>
+                        Updated: {{ matrix.update_date.strftime('%Y-%m-%d') }}
+                    </div>
+                    {% endif %}
+                </div>
+                
+                <div class="d-grid">
+                    <a href="{{ url_for('matrix_detail', matrix_id=matrix.id) }}" class="btn btn-primary">
+                        <i data-feather="eye" class="me-1"></i>
+                        View Analysis
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+{% else %}
+<!-- Empty State -->
+<div class="row">
+    <div class="col-12">
+        <div class="card border-0 shadow-sm">
+            <div class="card-body text-center py-5">
+                <i data-feather="grid" class="text-muted mb-4" style="width: 64px; height: 64px;"></i>
+                <h4 class="text-muted mb-3">No matrices found</h4>
+                <p class="text-muted mb-4">You haven't uploaded any matrices yet. Get started by uploading your first CSV matrix.</p>
+                <a href="{{ url_for('upload_matrix') }}" class="btn btn-primary btn-lg">
+                    <i data-feather="upload" class="me-2"></i>
+                    Upload Your First Matrix
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endif %}
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Add hover effects to matrix cards
+    const matrixCards = document.querySelectorAll('.matrix-card');
+    
+    matrixCards.forEach(card => {
+        card.addEventListener('mouseenter', function() {
+            this.style.transform = 'translateY(-4px)';
+            this.style.transition = 'transform 0.2s ease';
+        });
+        
+        card.addEventListener('mouseleave', function() {
+            this.style.transform = 'translateY(0)';
+        });
+    });
+});
+</script>
+{% endblock %}

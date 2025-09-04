@@ -1,0 +1,171 @@
+{% extends "base.html" %}
+
+{% block title %}Trash - CSV Matrix Analyzer{% endblock %}
+
+{% block content %}
+<div class="row">
+    <!-- Page Header -->
+    <div class="col-12 mb-4">
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+            <div>
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item"><a href="{{ url_for('index') }}">Dashboard</a></li>
+                        <li class="breadcrumb-item active">Trash</li>
+                    </ol>
+                </nav>
+                <h1 class="h2 mb-1">
+                    <i data-feather="trash-2" class="me-2"></i>
+                    Trash
+                </h1>
+                <p class="text-muted mb-0">Matrices are automatically deleted after 30 days in trash</p>
+            </div>
+            <a href="{{ url_for('matrix_list') }}" class="btn btn-outline-primary">
+                <i data-feather="arrow-left" class="me-1"></i>
+                Back to Matrices
+            </a>
+        </div>
+    </div>
+</div>
+
+{% if matrices %}
+<!-- Trash Info -->
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="alert alert-warning border-0 bg-warning bg-opacity-10">
+            <div class="d-flex">
+                <i data-feather="clock" class="text-warning me-3 mt-1"></i>
+                <div>
+                    <h6 class="alert-heading mb-2">Auto-cleanup Information</h6>
+                    <p class="mb-0 small">
+                        Matrices in trash are automatically and permanently deleted after 30 days. 
+                        You can restore them before then or delete them permanently.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Trash Items -->
+<div class="row">
+    {% for matrix in matrices %}
+    {% set days_in_trash = (moment().utcnow() - matrix.deleted_date).days %}
+    {% set days_remaining = 30 - days_in_trash %}
+    
+    <div class="col-lg-6 mb-4">
+        <div class="card border-0 shadow-sm">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-start mb-3">
+                    <div class="d-flex align-items-center">
+                        <div class="bg-warning bg-opacity-10 rounded-3 p-2 me-3">
+                            <i data-feather="grid" class="text-warning"></i>
+                        </div>
+                        <div>
+                            <h5 class="card-title mb-1">{{ matrix.name }}</h5>
+                            <small class="text-muted">
+                                Deleted: {{ matrix.deleted_date.strftime('%Y-%m-%d %H:%M') }}
+                            </small>
+                        </div>
+                    </div>
+                    
+                    {% if days_remaining <= 7 %}
+                    <span class="badge bg-danger">
+                        <i data-feather="alert-triangle" class="me-1" style="width: 12px; height: 12px;"></i>
+                        {{ days_remaining }} day{{ 's' if days_remaining != 1 else '' }} left
+                    </span>
+                    {% elif days_remaining <= 14 %}
+                    <span class="badge bg-warning text-dark">
+                        {{ days_remaining }} days left
+                    </span>
+                    {% else %}
+                    <span class="badge bg-light text-dark">
+                        {{ days_remaining }} days left
+                    </span>
+                    {% endif %}
+                </div>
+                
+                <div class="row g-2 mb-3">
+                    <div class="col-4">
+                        <div class="text-center p-2 bg-light rounded">
+                            <div class="small fw-medium">30×10</div>
+                            <div class="small text-muted">Size</div>
+                        </div>
+                    </div>
+                    <div class="col-4">
+                        <div class="text-center p-2 bg-light rounded">
+                            <div class="small fw-medium">{{ matrix.upload_date.strftime('%m/%d') }}</div>
+                            <div class="small text-muted">Uploaded</div>
+                        </div>
+                    </div>
+                    <div class="col-4">
+                        <div class="text-center p-2 bg-light rounded">
+                            <div class="small fw-medium">{{ days_in_trash }}</div>
+                            <div class="small text-muted">Days ago</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Progress bar showing time remaining -->
+                <div class="mb-3">
+                    <div class="d-flex justify-content-between align-items-center mb-1">
+                        <small class="text-muted">Time until permanent deletion</small>
+                        <small class="text-muted">{{ days_remaining }}/30 days</small>
+                    </div>
+                    <div class="progress" style="height: 6px;">
+                        {% set progress_percentage = (days_remaining / 30) * 100 %}
+                        <div class="progress-bar {{ 'bg-danger' if days_remaining <= 7 else 'bg-warning' if days_remaining <= 14 else 'bg-success' }}" 
+                             style="width: {{ progress_percentage }}%"></div>
+                    </div>
+                </div>
+                
+                <div class="d-flex gap-2">
+                    <form method="POST" action="{{ url_for('restore_matrix', matrix_id=matrix.id) }}" class="flex-fill">
+                        <button type="submit" class="btn btn-success w-100">
+                            <i data-feather="rotate-ccw" class="me-1"></i>
+                            Restore
+                        </button>
+                    </form>
+                    <form method="POST" action="{{ url_for('permanent_delete_matrix', matrix_id=matrix.id) }}">
+                        <button type="submit" class="btn btn-outline-danger" onclick="return confirm('Are you sure you want to permanently delete this matrix? This action cannot be undone.')">
+                            <i data-feather="x" class="me-1"></i>
+                            Delete Forever
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+{% else %}
+<!-- Empty Trash -->
+<div class="row">
+    <div class="col-12">
+        <div class="card border-0 shadow-sm">
+            <div class="card-body text-center py-5">
+                <i data-feather="trash-2" class="text-muted mb-4" style="width: 64px; height: 64px;"></i>
+                <h4 class="text-muted mb-3">Trash is empty</h4>
+                <p class="text-muted mb-4">No matrices in trash. Deleted matrices will appear here and be automatically removed after 30 days.</p>
+                <a href="{{ url_for('matrix_list') }}" class="btn btn-primary">
+                    <i data-feather="grid" class="me-2"></i>
+                    View All Matrices
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endif %}
+{% endblock %}
+
+{% block scripts %}
+<script>
+// Auto-refresh page every 30 seconds if there are items in trash
+{% if matrices %}
+setTimeout(function() {
+    location.reload();
+}, 30000);
+{% endif %}
+</script>
+{% endblock %}
