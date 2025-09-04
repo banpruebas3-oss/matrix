@@ -36,7 +36,7 @@ class Matrix(db.Model):
         """Delete matrices that have been in trash for more than 30 days"""
         cutoff_date = datetime.utcnow() - timedelta(days=30)
         old_matrices = cls.query.filter(
-            cls.is_deleted == True,
+            cls.is_deleted.is_(True),
             cls.deleted_date <= cutoff_date
         ).all()
         
@@ -48,9 +48,9 @@ class Matrix(db.Model):
     @classmethod
     def get_active_matrices(cls):
         """Get all non-deleted matrices"""
-        return cls.query.filter(cls.is_deleted == False).all()
+        return cls.query.filter(cls.is_deleted.is_(False)).all()
     
     @classmethod
     def get_trash_matrices(cls):
         """Get all deleted matrices"""
-        return cls.query.filter(cls.is_deleted == True).all()
+        return cls.query.filter(cls.is_deleted.is_(True)).all()

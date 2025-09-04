@@ -12,11 +12,11 @@ import logging
 def index():
     """Dashboard showing recent matrices and statistics"""
     recent_matrices = Matrix.query.filter(
-        Matrix.is_deleted == False
+        Matrix.is_deleted.is_(False)
     ).order_by(Matrix.update_date.desc()).limit(5).all()
     
-    total_matrices = Matrix.query.filter(Matrix.is_deleted == False).count()
-    trash_count = Matrix.query.filter(Matrix.is_deleted == True).count()
+    total_matrices = Matrix.query.filter(Matrix.is_deleted.is_(False)).count()
+    trash_count = Matrix.query.filter(Matrix.is_deleted.is_(True)).count()
     
     return render_template('index.html', 
                          recent_matrices=recent_matrices,
@@ -43,7 +43,7 @@ def upload_matrix():
             flash('Matrix name is required', 'error')
             return redirect(request.url)
         
-        if file and file.filename.lower().endswith('.csv'):
+        if file and file.filename and file.filename.lower().endswith('.csv'):
             try:
                 # Read and validate CSV
                 df = pd.read_csv(file, header=None)
@@ -80,7 +80,7 @@ def matrix_list():
     sort_by = request.args.get('sort', 'update_date')
     order = request.args.get('order', 'desc')
     
-    query = Matrix.query.filter(Matrix.is_deleted == False)
+    query = Matrix.query.filter(Matrix.is_deleted.is_(False))
     
     if sort_by == 'name':
         if order == 'asc':
