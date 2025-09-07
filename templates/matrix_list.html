@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 
-{% block title %}All Matrices - CSV Matrix Analyzer{% endblock %}
+{% block title %}Todas las Matrices - Analizador de Matrices CSV{% endblock %}
 
 {% block content %}
 <div class="row">
@@ -10,16 +10,16 @@
             <div>
                 <nav aria-label="breadcrumb">
                     <ol class="breadcrumb">
-                        <li class="breadcrumb-item"><a href="{{ url_for('index') }}">Dashboard</a></li>
-                        <li class="breadcrumb-item active">All Matrices</li>
+                        <li class="breadcrumb-item"><a href="{{ url_for('index') }}">Panel Principal</a></li>
+                        <li class="breadcrumb-item active">Todas las Matrices</li>
                     </ol>
                 </nav>
-                <h1 class="h2 mb-1">All Matrices</h1>
-                <p class="text-muted mb-0">Manage and analyze your uploaded matrices</p>
+                <h1 class="h2 mb-1">Todas las Matrices</h1>
+                <p class="text-muted mb-0">Gestiona y analiza tus matrices subidas</p>
             </div>
             <a href="{{ url_for('upload_matrix') }}" class="btn btn-primary">
                 <i data-feather="plus" class="me-1"></i>
-                Upload Matrix
+                Subir Matriz
             </a>
         </div>
     </div>
@@ -33,29 +33,29 @@
             <div class="card-body py-3">
                 <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
                     <div class="d-flex align-items-center gap-3 flex-wrap">
-                        <span class="text-muted small">Sort by:</span>
+                        <span class="text-muted small">Ordenar por:</span>
                         <div class="btn-group" role="group">
                             <a href="{{ url_for('matrix_list', sort='name', order='asc') }}" 
                                class="btn btn-sm {{ 'btn-primary' if current_sort == 'name' and current_order == 'asc' else 'btn-outline-primary' }}">
-                                Name (A-Z)
+                                Nombre (A-Z)
                             </a>
                             <a href="{{ url_for('matrix_list', sort='name', order='desc') }}" 
                                class="btn btn-sm {{ 'btn-primary' if current_sort == 'name' and current_order == 'desc' else 'btn-outline-primary' }}">
-                                Name (Z-A)
+                                Nombre (Z-A)
                             </a>
                             <a href="{{ url_for('matrix_list', sort='upload_date', order='desc') }}" 
                                class="btn btn-sm {{ 'btn-primary' if current_sort == 'upload_date' and current_order == 'desc' else 'btn-outline-primary' }}">
-                                Newest
+                                Más Recientes
                             </a>
                             <a href="{{ url_for('matrix_list', sort='upload_date', order='asc') }}" 
                                class="btn btn-sm {{ 'btn-primary' if current_sort == 'upload_date' and current_order == 'asc' else 'btn-outline-primary' }}">
-                                Oldest
+                                Más Antiguos
                             </a>
                         </div>
                     </div>
                     <div class="text-muted small">
                         <i data-feather="grid" class="me-1"></i>
-                        {{ matrices|length }} matri{{ 'x' if matrices|length == 1 else 'ces' }}
+                        {{ matrices|length }} matrice{{ 's' if matrices|length != 1 else '' }}
                     </div>
                 </div>
             </div>
@@ -81,21 +81,21 @@
                             <li>
                                 <a class="dropdown-item" href="{{ url_for('matrix_detail', matrix_id=matrix.id) }}">
                                     <i data-feather="eye" class="me-2"></i>
-                                    View Details
+                                    Ver Detalles
                                 </a>
                             </li>
                             <li>
                                 <a class="dropdown-item" href="{{ url_for('edit_matrix', matrix_id=matrix.id) }}">
                                     <i data-feather="edit-3" class="me-2"></i>
-                                    Edit
+                                    Editar
                                 </a>
                             </li>
                             <li><hr class="dropdown-divider"></li>
                             <li>
                                 <form method="POST" action="{{ url_for('delete_matrix', matrix_id=matrix.id) }}" class="d-inline">
-                                    <button type="submit" class="dropdown-item text-danger" onclick="return confirm('Are you sure you want to move this matrix to trash?')">
+                                    <button type="submit" class="dropdown-item text-danger" onclick="return confirm('¿Estás seguro de que quieres mover esta matriz a la papelera?')">
                                         <i data-feather="trash-2" class="me-2"></i>
-                                        Delete
+                                        Eliminar
                                     </button>
                                 </form>
                             </li>
@@ -109,13 +109,13 @@
                     <div class="col-6">
                         <div class="text-center p-2 bg-light rounded">
                             <div class="h6 mb-0 text-primary">30×10</div>
-                            <div class="small text-muted">Dimensions</div>
+                            <div class="small text-muted">Dimensiones</div>
                         </div>
                     </div>
                     <div class="col-6">
                         <div class="text-center p-2 bg-light rounded">
                             <div class="h6 mb-0 text-success">300</div>
-                            <div class="small text-muted">Values</div>
+                            <div class="small text-muted">Valores</div>
                         </div>
                     </div>
                 </div>
@@ -123,12 +123,12 @@
                 <div class="mb-3">
                     <div class="small text-muted">
                         <i data-feather="upload" class="me-1"></i>
-                        Uploaded: {{ matrix.upload_date.strftime('%Y-%m-%d') }}
+                        Subido: {{ matrix.upload_date.strftime('%Y-%m-%d') }}
                     </div>
                     {% if matrix.update_date != matrix.upload_date %}
                     <div class="small text-muted">
                         <i data-feather="edit-3" class="me-1"></i>
-                        Updated: {{ matrix.update_date.strftime('%Y-%m-%d') }}
+                        Actualizado: {{ matrix.update_date.strftime('%Y-%m-%d') }}
                     </div>
                     {% endif %}
                 </div>
@@ -136,7 +136,7 @@
                 <div class="d-grid">
                     <a href="{{ url_for('matrix_detail', matrix_id=matrix.id) }}" class="btn btn-primary">
                         <i data-feather="eye" class="me-1"></i>
-                        View Analysis
+                        Ver Análisis
                     </a>
                 </div>
             </div>
@@ -152,11 +152,11 @@
         <div class="card border-0 shadow-sm">
             <div class="card-body text-center py-5">
                 <i data-feather="grid" class="text-muted mb-4" style="width: 64px; height: 64px;"></i>
-                <h4 class="text-muted mb-3">No matrices found</h4>
-                <p class="text-muted mb-4">You haven't uploaded any matrices yet. Get started by uploading your first CSV matrix.</p>
+                <h4 class="text-muted mb-3">No se encontraron matrices</h4>
+                <p class="text-muted mb-4">Aún no has subido matrices. Comienza subiendo tu primera matriz CSV.</p>
                 <a href="{{ url_for('upload_matrix') }}" class="btn btn-primary btn-lg">
                     <i data-feather="upload" class="me-2"></i>
-                    Upload Your First Matrix
+                    Sube tu Primera Matriz
                 </a>
             </div>
         </div>

@@ -171,6 +171,8 @@ def delete_matrix(matrix_id):
 @app.route('/trash')
 def trash():
     """View deleted matrices (trash bin)"""
+    from datetime import datetime
+    
     # Clean up old matrices first
     cleaned_count = Matrix.cleanup_trash()
     if cleaned_count > 0:
@@ -178,7 +180,24 @@ def trash():
     
     trash_matrices = Matrix.get_trash_matrices()
     
-    return render_template('trash.html', matrices=trash_matrices)
+    # Calculate days for each matrix
+    now = datetime.utcnow()
+    matrices_with_days = []
+    for matrix in trash_matrices:
+        if matrix.deleted_date:
+            days_in_trash = (now - matrix.deleted_date).days
+            days_remaining = 30 - days_in_trash
+        else:
+            days_in_trash = 0
+            days_remaining = 30
+        
+        matrices_with_days.append({
+            'matrix': matrix,
+            'days_in_trash': days_in_trash,
+            'days_remaining': max(0, days_remaining)
+        })
+    
+    return render_template('trash.html', matrices_with_days=matrices_with_days)
 
 
 @app.route('/matrix/<int:matrix_id>/restore', methods=['POST'])

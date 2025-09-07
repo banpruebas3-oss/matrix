@@ -28,7 +28,7 @@
     </div>
 </div>
 
-{% if matrices %}
+{% if matrices_with_days %}
 <!-- Trash Info -->
 <div class="row mb-4">
     <div class="col-12">
@@ -49,9 +49,10 @@
 
 <!-- Trash Items -->
 <div class="row">
-    {% for matrix in matrices %}
-    {% set days_in_trash = (moment().utcnow() - matrix.deleted_date).days %}
-    {% set days_remaining = 30 - days_in_trash %}
+    {% for item in matrices_with_days %}
+    {% set matrix = item.matrix %}
+    {% set days_in_trash = item.days_in_trash %}
+    {% set days_remaining = item.days_remaining %}
     
     <div class="col-lg-6 mb-4">
         <div class="card border-0 shadow-sm">
@@ -162,7 +163,7 @@
 {% block scripts %}
 <script>
 // Auto-refresh page every 30 seconds if there are items in trash
-{% if matrices %}
+{% if matrices_with_days %}
 setTimeout(function() {
     location.reload();
 }, 30000);
