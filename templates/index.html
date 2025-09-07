@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 
-{% block title %}Dashboard - CSV Matrix Analyzer{% endblock %}
+{% block title %}Panel Principal - Analizador de Matrices CSV{% endblock %}
 
 {% block content %}
 <div class="row">
@@ -8,12 +8,12 @@
     <div class="col-12 mb-4">
         <div class="d-flex justify-content-between align-items-center">
             <div>
-                <h1 class="h2 mb-1">Dashboard</h1>
-                <p class="text-muted mb-0">Manage and analyze your CSV matrices</p>
+                <h1 class="h2 mb-1">Panel Principal</h1>
+                <p class="text-muted mb-0">Gestiona y analiza tus matrices CSV</p>
             </div>
             <a href="{{ url_for('upload_matrix') }}" class="btn btn-primary">
                 <i data-feather="plus" class="me-1"></i>
-                Upload Matrix
+                Subir Matriz
             </a>
         </div>
     </div>
@@ -27,7 +27,7 @@
                 <div class="d-flex justify-content-between align-items-start">
                     <div>
                         <h3 class="h4 mb-1 text-primary">{{ total_matrices }}</h3>
-                        <p class="text-muted mb-0">Total Matrices</p>
+                        <p class="text-muted mb-0">Total de Matrices</p>
                     </div>
                     <div class="bg-primary bg-opacity-10 rounded-3 p-3">
                         <i data-feather="grid" class="text-primary"></i>
@@ -43,7 +43,7 @@
                 <div class="d-flex justify-content-between align-items-start">
                     <div>
                         <h3 class="h4 mb-1 text-success">{{ recent_matrices|length }}</h3>
-                        <p class="text-muted mb-0">Recent Uploads</p>
+                        <p class="text-muted mb-0">Cargas Recientes</p>
                     </div>
                     <div class="bg-success bg-opacity-10 rounded-3 p-3">
                         <i data-feather="upload" class="text-success"></i>
@@ -59,7 +59,7 @@
                 <div class="d-flex justify-content-between align-items-start">
                     <div>
                         <h3 class="h4 mb-1 text-warning">{{ trash_count }}</h3>
-                        <p class="text-muted mb-0">In Trash</p>
+                        <p class="text-muted mb-0">En la Papelera</p>
                     </div>
                     <div class="bg-warning bg-opacity-10 rounded-3 p-3">
                         <i data-feather="trash-2" class="text-warning"></i>
@@ -75,22 +75,22 @@
     <div class="col-lg-4 mb-4">
         <div class="card border-0 shadow-sm h-100">
             <div class="card-header bg-white border-0 pb-0">
-                <h5 class="card-title mb-0">Quick Actions</h5>
+                <h5 class="card-title mb-0">Acciones Rápidas</h5>
             </div>
             <div class="card-body">
                 <div class="d-grid gap-2">
                     <a href="{{ url_for('upload_matrix') }}" class="btn btn-primary btn-lg">
                         <i data-feather="upload" class="me-2"></i>
-                        Upload New Matrix
+                        Subir Nueva Matriz
                     </a>
                     <a href="{{ url_for('matrix_list') }}" class="btn btn-outline-primary">
                         <i data-feather="list" class="me-2"></i>
-                        View All Matrices
+                        Ver Todas las Matrices
                     </a>
                     {% if trash_count > 0 %}
                     <a href="{{ url_for('trash') }}" class="btn btn-outline-warning">
                         <i data-feather="trash-2" class="me-2"></i>
-                        Manage Trash ({{ trash_count }})
+                        Gestionar Papelera ({{ trash_count }})
                     </a>
                     {% endif %}
                 </div>
@@ -103,10 +103,10 @@
         <div class="card border-0 shadow-sm h-100">
             <div class="card-header bg-white border-0 pb-0">
                 <div class="d-flex justify-content-between align-items-center">
-                    <h5 class="card-title mb-0">Recent Matrices</h5>
+                    <h5 class="card-title mb-0">Matrices Recientes</h5>
                     {% if recent_matrices %}
                     <a href="{{ url_for('matrix_list') }}" class="btn btn-sm btn-outline-primary">
-                        View All
+                        Ver Todas
                     </a>
                     {% endif %}
                 </div>
@@ -117,10 +117,10 @@
                         <table class="table table-hover align-middle mb-0">
                             <thead class="table-light">
                                 <tr>
-                                    <th>Name</th>
-                                    <th>Upload Date</th>
-                                    <th>Last Updated</th>
-                                    <th class="text-end">Actions</th>
+                                    <th>Nombre</th>
+                                    <th>Fecha de Carga</th>
+                                    <th>Última Actualización</th>
+                                    <th class="text-end">Acciones</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -139,7 +139,7 @@
                                     <td class="text-end">
                                         <a href="{{ url_for('matrix_detail', matrix_id=matrix.id) }}" class="btn btn-sm btn-outline-primary">
                                             <i data-feather="eye" class="me-1"></i>
-                                            View
+                                            Ver
                                         </a>
                                     </td>
                                 </tr>
@@ -150,11 +150,11 @@
                 {% else %}
                     <div class="text-center py-4">
                         <i data-feather="grid" class="text-muted mb-3" style="width: 48px; height: 48px;"></i>
-                        <h6 class="text-muted">No matrices uploaded yet</h6>
-                        <p class="text-muted mb-3">Get started by uploading your first CSV matrix.</p>
+                        <h6 class="text-muted">Aún no se han subido matrices</h6>
+                        <p class="text-muted mb-3">Comienza subiendo tu primera matriz CSV.</p>
                         <a href="{{ url_for('upload_matrix') }}" class="btn btn-primary">
                             <i data-feather="upload" class="me-1"></i>
-                            Upload Matrix
+                            Subir Matriz
                         </a>
                     </div>
                 {% endif %}
@@ -171,14 +171,14 @@
             <div class="card-body p-4">
                 <div class="row align-items-center">
                     <div class="col-md-8">
-                        <h5 class="mb-2">Welcome to CSV Matrix Analyzer!</h5>
+                        <h5 class="mb-2">¡Bienvenido al Analizador de Matrices CSV!</h5>
                         <p class="text-muted mb-3">
-                            Upload CSV files containing 10x30 matrices with values 0-9 to analyze frequency patterns and manage your data efficiently.
+                            Sube archivos CSV que contengan matrices de 10x30 con valores 0-9 para analizar patrones de frecuencia y gestionar tus datos eficientemente.
                         </p>
                         <div class="d-flex gap-2 flex-wrap">
                             <a href="{{ url_for('upload_matrix') }}" class="btn btn-primary">
                                 <i data-feather="upload" class="me-1"></i>
-                                Get Started
+                                Comenzar
                             </a>
                         </div>
                     </div>
