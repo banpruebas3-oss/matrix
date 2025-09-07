@@ -29,18 +29,18 @@ def upload_matrix():
     """Upload and validate CSV matrix"""
     if request.method == 'POST':
         if 'file' not in request.files:
-            flash('No file selected', 'error')
+            flash('No se seleccionó archivo', 'error')
             return redirect(request.url)
         
         file = request.files['file']
         matrix_name = request.form.get('matrix_name', '').strip()
         
         if file.filename == '':
-            flash('No file selected', 'error')
+            flash('No se seleccionó archivo', 'error')
             return redirect(request.url)
         
         if not matrix_name:
-            flash('Matrix name is required', 'error')
+            flash('El nombre de la matriz es obligatorio', 'error')
             return redirect(request.url)
         
         if file and file.filename and file.filename.lower().endswith('.csv'):
@@ -50,7 +50,7 @@ def upload_matrix():
                 validation_result = validate_csv_matrix(df)
                 
                 if not validation_result['valid']:
-                    flash(f'Invalid CSV format: {validation_result["error"]}', 'error')
+                    flash(f'Formato CSV inválido: {validation_result["error"]}', 'error')
                     return redirect(request.url)
                 
                 # Save matrix to database
@@ -63,12 +63,12 @@ def upload_matrix():
                 db.session.add(matrix)
                 db.session.commit()
                 
-                flash(f'Matrix "{matrix_name}" uploaded successfully!', 'success')
+                flash(f'Matriz "{matrix_name}" subida exitosamente!', 'success')
                 return redirect(url_for('matrix_detail', matrix_id=matrix.id))
                 
             except Exception as e:
                 logging.error(f"Error processing CSV: {str(e)}")
-                flash(f'Error processing file: {str(e)}', 'error')
+                flash(f'Error procesando archivo: {str(e)}', 'error')
                 return redirect(request.url)
     
     return render_template('upload.html')
@@ -112,7 +112,7 @@ def matrix_detail(matrix_id):
     matrix = Matrix.query.get_or_404(matrix_id)
     
     if matrix.is_deleted:
-        flash('Matrix not found or has been deleted', 'error')
+        flash('Matriz no encontrada o ha sido eliminada', 'error')
         return redirect(url_for('index'))
     
     # Parse matrix data
@@ -134,20 +134,20 @@ def edit_matrix(matrix_id):
     matrix = Matrix.query.get_or_404(matrix_id)
     
     if matrix.is_deleted:
-        flash('Matrix not found or has been deleted', 'error')
+        flash('Matriz no encontrada o ha sido eliminada', 'error')
         return redirect(url_for('index'))
     
     if request.method == 'POST':
         new_name = request.form.get('matrix_name', '').strip()
         
         if not new_name:
-            flash('Matrix name is required', 'error')
+            flash('El nombre de la matriz es obligatorio', 'error')
             return redirect(request.url)
         
         matrix.name = new_name
         db.session.commit()
         
-        flash(f'Matrix "{new_name}" updated successfully!', 'success')
+        flash(f'Matriz "{new_name}" actualizada exitosamente!', 'success')
         return redirect(url_for('matrix_detail', matrix_id=matrix.id))
     
     return render_template('upload.html', matrix=matrix, edit_mode=True)
@@ -159,11 +159,11 @@ def delete_matrix(matrix_id):
     matrix = Matrix.query.get_or_404(matrix_id)
     
     if matrix.is_deleted:
-        flash('Matrix not found or has been deleted', 'error')
+        flash('Matriz no encontrada o ha sido eliminada', 'error')
         return redirect(url_for('index'))
     
     matrix.soft_delete()
-    flash(f'Matrix "{matrix.name}" moved to trash', 'success')
+    flash(f'Matriz "{matrix.name}" movida a la papelera', 'success')
     
     return redirect(url_for('matrix_list'))
 
@@ -176,7 +176,7 @@ def trash():
     # Clean up old matrices first
     cleaned_count = Matrix.cleanup_trash()
     if cleaned_count > 0:
-        flash(f'Automatically deleted {cleaned_count} matrices older than 30 days', 'info')
+        flash(f'Se eliminaron automáticamente {cleaned_count} matrices de más de 30 días', 'info')
     
     trash_matrices = Matrix.get_trash_matrices()
     
@@ -206,11 +206,11 @@ def restore_matrix(matrix_id):
     matrix = Matrix.query.get_or_404(matrix_id)
     
     if not matrix.is_deleted:
-        flash('Matrix is not in trash', 'error')
+        flash('La matriz no está en la papelera', 'error')
         return redirect(url_for('matrix_list'))
     
     matrix.restore()
-    flash(f'Matrix "{matrix.name}" restored successfully!', 'success')
+    flash(f'Matriz "{matrix.name}" restaurada exitosamente!', 'success')
     
     return redirect(url_for('matrix_detail', matrix_id=matrix.id))
 
@@ -223,7 +223,7 @@ def permanent_delete_matrix(matrix_id):
     matrix_name = matrix.name
     matrix.hard_delete()
     
-    flash(f'Matrix "{matrix_name}" permanently deleted', 'success')
+    flash(f'Matriz "{matrix_name}" eliminada permanentemente', 'success')
     return redirect(url_for('trash'))
 
 
