@@ -14,7 +14,7 @@
                     <div>
                         <h4 class="mb-1">{{ 'Editar Matriz' if edit_mode else 'Subir Matriz' }}</h4>
                         <p class="text-muted mb-0">
-                            {{ 'Actualizar la información de la matriz' if edit_mode else 'Sube un archivo CSV que contenga una matriz de 10x30 con valores 0-9' }}
+                            {{ 'Actualizar la información de la matriz' if edit_mode else 'Sube un archivo CSV que contenga una matriz de 10x30 con valores 0-100' }}
                         </p>
                     </div>
                 </div>
@@ -30,7 +30,7 @@
                             <h6 class="alert-heading mb-2">Requisitos del CSV</h6>
                             <ul class="mb-0 small">
                                 <li>Exactamente <strong>30 filas</strong> y <strong>10 columnas</strong></li>
-                                <li>Todos los valores deben ser <strong>enteros entre 0 y 9</strong></li>
+                                <li>Todos los valores deben ser <strong>enteros entre 0 y 100</strong></li>
                                 <li>Sin valores faltantes o vacíos</li>
                                 <li>Formato CSV sin encabezados</li>
                             </ul>

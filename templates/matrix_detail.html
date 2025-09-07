@@ -93,11 +93,11 @@
             </div>
             <div class="card-body">
                 <div class="row g-2">
-                    {% for digit in range(10) %}
-                    <div class="col-6">
+                    {% for number, count in frequency_analysis.total_frequencies.items() %}
+                    <div class="col-6 col-md-4 col-lg-6 col-xl-4">
                         <div class="p-3 bg-light rounded-3 text-center">
-                            <div class="h4 mb-1 text-primary">{{ frequency_analysis.total_frequencies[digit|string] }}</div>
-                            <div class="small text-muted">Dígito {{ digit }}</div>
+                            <div class="h4 mb-1 text-primary">{{ count }}</div>
+                            <div class="small text-muted">Número {{ number }}</div>
                         </div>
                     </div>
                     {% endfor %}
@@ -110,8 +110,8 @@
                             <div class="small text-muted">Valores Totales</div>
                         </div>
                         <div class="col-6">
-                            <div class="h5 mb-1">10</div>
-                            <div class="small text-muted">Dígitos Únicos</div>
+                            <div class="h5 mb-1">{{ frequency_analysis.total_frequencies.keys()|length }}</div>
+                            <div class="small text-muted">Números Únicos</div>
                         </div>
                     </div>
                 </div>
@@ -130,7 +130,7 @@
                     <i data-feather="minus" class="me-2"></i>
                     Análisis de Frecuencia por Fila
                 </h5>
-                <p class="text-muted small mb-0">Conteo de frecuencia de cada dígito (0-9) por fila</p>
+                <p class="text-muted small mb-0">Conteo de frecuencia de cada número (0-100) por fila</p>
             </div>
             <div class="card-body">
                 <div class="table-responsive" style="max-height: 600px;">
@@ -138,8 +138,8 @@
                         <thead class="table-light sticky-top">
                             <tr>
                                 <th>Fila</th>
-                                {% for digit in range(10) %}
-                                <th class="text-center">{{ digit }}</th>
+                                {% for number in frequency_analysis.total_frequencies.keys()|sort %}
+                                <th class="text-center">{{ number }}</th>
                                 {% endfor %}
                             </tr>
                         </thead>
@@ -147,9 +147,9 @@
                             {% for row_freq in frequency_analysis.row_frequencies %}
                             <tr>
                                 <td class="fw-medium">{{ row_freq.row_number }}</td>
-                                {% for digit in range(10) %}
+                                {% for number in frequency_analysis.total_frequencies.keys()|sort %}
                                 <td class="text-center">
-                                    <span class="badge bg-light text-dark">{{ row_freq.frequencies[digit|string] }}</span>
+                                    <span class="badge bg-light text-dark">{{ row_freq.frequencies.get(number, 0) }}</span>
                                 </td>
                                 {% endfor %}
                             </tr>
@@ -169,7 +169,7 @@
                     <i data-feather="more-vertical" class="me-2"></i>
                     Análisis de Frecuencia por Columna
                 </h5>
-                <p class="text-muted small mb-0">Conteo de frecuencia de cada dígito (0-9) por columna</p>
+                <p class="text-muted small mb-0">Conteo de frecuencia de cada número (0-100) por columna</p>
             </div>
             <div class="card-body">
                 <div class="table-responsive">
@@ -177,8 +177,8 @@
                         <thead class="table-light">
                             <tr>
                                 <th>Columna</th>
-                                {% for digit in range(10) %}
-                                <th class="text-center">{{ digit }}</th>
+                                {% for number in frequency_analysis.total_frequencies.keys()|sort %}
+                                <th class="text-center">{{ number }}</th>
                                 {% endfor %}
                             </tr>
                         </thead>
@@ -186,9 +186,9 @@
                             {% for col_freq in frequency_analysis.column_frequencies %}
                             <tr>
                                 <td class="fw-medium">{{ col_freq.column_number }}</td>
-                                {% for digit in range(10) %}
+                                {% for number in frequency_analysis.total_frequencies.keys()|sort %}
                                 <td class="text-center">
-                                    <span class="badge bg-light text-dark">{{ col_freq.frequencies[digit|string] }}</span>
+                                    <span class="badge bg-light text-dark">{{ col_freq.frequencies.get(number, 0) }}</span>
                                 </td>
                                 {% endfor %}
                             </tr>
