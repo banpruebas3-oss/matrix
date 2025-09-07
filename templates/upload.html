@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 
-{% block title %}{{ 'Edit Matrix' if edit_mode else 'Upload Matrix' }} - CSV Matrix Analyzer{% endblock %}
+{% block title %}{{ 'Editar Matriz' if edit_mode else 'Subir Matriz' }} - Analizador de Matrices CSV{% endblock %}
 
 {% block content %}
 <div class="row justify-content-center">
@@ -12,9 +12,9 @@
                         <i data-feather="{{ 'edit-3' if edit_mode else 'upload' }}" class="text-primary"></i>
                     </div>
                     <div>
-                        <h4 class="mb-1">{{ 'Edit Matrix' if edit_mode else 'Upload Matrix' }}</h4>
+                        <h4 class="mb-1">{{ 'Editar Matriz' if edit_mode else 'Subir Matriz' }}</h4>
                         <p class="text-muted mb-0">
-                            {{ 'Update matrix information' if edit_mode else 'Upload a CSV file containing a 10x30 matrix with values 0-9' }}
+                            {{ 'Actualizar la información de la matriz' if edit_mode else 'Sube un archivo CSV que contenga una matriz de 10x30 con valores 0-9' }}
                         </p>
                     </div>
                 </div>
@@ -27,12 +27,12 @@
                     <div class="d-flex">
                         <i data-feather="info" class="text-info me-3 mt-1"></i>
                         <div>
-                            <h6 class="alert-heading mb-2">CSV Requirements</h6>
+                            <h6 class="alert-heading mb-2">Requisitos del CSV</h6>
                             <ul class="mb-0 small">
-                                <li>Exactly <strong>30 rows</strong> and <strong>10 columns</strong></li>
-                                <li>All values must be <strong>integers between 0 and 9</strong></li>
-                                <li>No missing or empty values</li>
-                                <li>CSV format without headers</li>
+                                <li>Exactamente <strong>30 filas</strong> y <strong>10 columnas</strong></li>
+                                <li>Todos los valores deben ser <strong>enteros entre 0 y 9</strong></li>
+                                <li>Sin valores faltantes o vacíos</li>
+                                <li>Formato CSV sin encabezados</li>
                             </ul>
                         </div>
                     </div>
@@ -42,24 +42,24 @@
                 <!-- Upload Form -->
                 <form method="POST" enctype="multipart/form-data" id="uploadForm">
                     <div class="mb-4">
-                        <label for="matrix_name" class="form-label fw-medium">Matrix Name</label>
+                        <label for="matrix_name" class="form-label fw-medium">Nombre de la Matriz</label>
                         <input type="text" 
                                class="form-control form-control-lg" 
                                id="matrix_name" 
                                name="matrix_name" 
-                               placeholder="Enter a descriptive name for your matrix"
+                               placeholder="Ingresa un nombre descriptivo para tu matriz"
                                value="{{ matrix.name if edit_mode else '' }}"
                                required>
                     </div>
 
                     {% if not edit_mode %}
                     <div class="mb-4">
-                        <label for="file" class="form-label fw-medium">CSV File</label>
+                        <label for="file" class="form-label fw-medium">Archivo CSV</label>
                         <div class="upload-area border border-2 border-dashed rounded-3 p-4 text-center bg-light" onclick="document.getElementById('file').click();">
                             <i data-feather="upload-cloud" class="text-muted mb-3" style="width: 48px; height: 48px;"></i>
-                            <h6 class="mb-2">Drop your CSV file here or click to browse</h6>
-                            <p class="text-muted small mb-3">Supports .csv files up to 16MB</p>
-                            <p class="text-muted small mb-0" id="file-info">No file selected</p>
+                            <h6 class="mb-2">Arrastra tu archivo CSV aquí o haz clic para navegar</h6>
+                            <p class="text-muted small mb-3">Soporta archivos .csv de hasta 16MB</p>
+                            <p class="text-muted small mb-0" id="file-info">Ningún archivo seleccionado</p>
                         </div>
                         <input type="file" 
                                class="d-none" 
@@ -70,7 +70,7 @@
                                onchange="updateFileInfo(this)">
                         <div class="form-text mt-2">
                             <i data-feather="file-text" class="me-1"></i>
-                            Select a CSV file containing your 10x30 matrix data
+                            Selecciona un archivo CSV que contenga los datos de tu matriz 10x30
                         </div>
                     </div>
                     {% endif %}
@@ -80,11 +80,11 @@
                         <a href="{{ url_for('matrix_detail', matrix_id=matrix.id) if edit_mode else url_for('index') }}" 
                            class="btn btn-outline-secondary">
                             <i data-feather="x" class="me-1"></i>
-                            Cancel
+                            Cancelar
                         </a>
                         <button type="submit" class="btn btn-primary">
                             <i data-feather="{{ 'save' if edit_mode else 'upload' }}" class="me-1"></i>
-                            {{ 'Update Matrix' if edit_mode else 'Upload Matrix' }}
+                            {{ 'Actualizar Matriz' if edit_mode else 'Subir Matriz' }}
                         </button>
                     </div>
                 </form>
@@ -97,17 +97,17 @@
             <div class="card-header bg-white border-0 pb-0">
                 <h5 class="card-title mb-0">
                     <i data-feather="eye" class="me-2"></i>
-                    Sample CSV Format
+                    Formato CSV de Ejemplo
                 </h5>
             </div>
             <div class="card-body">
-                <p class="text-muted mb-3">Your CSV should look like this (10 columns, 30 rows):</p>
+                <p class="text-muted mb-3">Tu CSV debería verse así (10 columnas, 30 filas):</p>
                 <div class="bg-light rounded-3 p-3 font-monospace small overflow-auto">
                     <div class="text-muted">0,1,2,3,4,5,6,7,8,9</div>
                     <div class="text-muted">9,8,7,6,5,4,3,2,1,0</div>
                     <div class="text-muted">1,3,5,7,9,0,2,4,6,8</div>
                     <div class="text-muted">...</div>
-                    <div class="text-muted">(27 more rows)</div>
+                    <div class="text-muted">(27 filas más)</div>
                 </div>
             </div>
         </div>
@@ -127,7 +127,7 @@ function updateFileInfo(input) {
         fileInfo.innerHTML = `<span class="text-success"><i data-feather="check-circle" class="me-1"></i>${fileName} (${fileSize})</span>`;
         feather.replace();
     } else {
-        fileInfo.innerHTML = 'No file selected';
+        fileInfo.innerHTML = 'Ningún archivo seleccionado';
     }
 }
 
