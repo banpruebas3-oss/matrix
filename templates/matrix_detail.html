@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 
-{% block title %}{{ matrix.name }} - CSV Matrix Analyzer{% endblock %}
+{% block title %}{{ matrix.name }} - Analizador de Matrices CSV{% endblock %}
 
 {% block content %}
 <div class="row">
@@ -10,7 +10,7 @@
             <div>
                 <nav aria-label="breadcrumb">
                     <ol class="breadcrumb">
-                        <li class="breadcrumb-item"><a href="{{ url_for('index') }}">Dashboard</a></li>
+                        <li class="breadcrumb-item"><a href="{{ url_for('index') }}">Panel Principal</a></li>
                         <li class="breadcrumb-item"><a href="{{ url_for('matrix_list') }}">Matrices</a></li>
                         <li class="breadcrumb-item active">{{ matrix.name }}</li>
                     </ol>
@@ -18,11 +18,11 @@
                 <h1 class="h2 mb-1">{{ matrix.name }}</h1>
                 <div class="text-muted small">
                     <i data-feather="upload" class="me-1"></i>
-                    Uploaded: {{ matrix.upload_date.strftime('%Y-%m-%d %H:%M') }}
+                    Subido: {{ matrix.upload_date.strftime('%Y-%m-%d %H:%M') }}
                     {% if matrix.update_date != matrix.upload_date %}
                     <span class="mx-2">•</span>
                     <i data-feather="edit-3" class="me-1"></i>
-                    Updated: {{ matrix.update_date.strftime('%Y-%m-%d %H:%M') }}
+                    Actualizado: {{ matrix.update_date.strftime('%Y-%m-%d %H:%M') }}
                     {% endif %}
                 </div>
             </div>
@@ -30,12 +30,12 @@
             <div class="d-flex gap-2">
                 <a href="{{ url_for('edit_matrix', matrix_id=matrix.id) }}" class="btn btn-outline-primary">
                     <i data-feather="edit-3" class="me-1"></i>
-                    Edit
+                    Editar
                 </a>
                 <form method="POST" action="{{ url_for('delete_matrix', matrix_id=matrix.id) }}" class="d-inline">
-                    <button type="submit" class="btn btn-outline-danger" onclick="return confirm('Are you sure you want to move this matrix to trash?')">
+                    <button type="submit" class="btn btn-outline-danger" onclick="return confirm('¿Estás seguro de que quieres mover esta matriz a la papelera?')">
                         <i data-feather="trash-2" class="me-1"></i>
-                        Delete
+                        Eliminar
                     </button>
                 </form>
             </div>
@@ -50,7 +50,7 @@
             <div class="card-header bg-white border-0 pb-0">
                 <h5 class="card-title mb-0">
                     <i data-feather="grid" class="me-2"></i>
-                    Matrix Data (30×10)
+                    Datos de la Matriz (30×10)
                 </h5>
             </div>
             <div class="card-body">
@@ -88,7 +88,7 @@
             <div class="card-header bg-white border-0 pb-0">
                 <h5 class="card-title mb-0">
                     <i data-feather="bar-chart-2" class="me-2"></i>
-                    Overall Frequency
+                    Frecuencia General
                 </h5>
             </div>
             <div class="card-body">
@@ -97,7 +97,7 @@
                     <div class="col-6">
                         <div class="p-3 bg-light rounded-3 text-center">
                             <div class="h4 mb-1 text-primary">{{ frequency_analysis.total_frequencies[digit|string] }}</div>
-                            <div class="small text-muted">Digit {{ digit }}</div>
+                            <div class="small text-muted">Dígito {{ digit }}</div>
                         </div>
                     </div>
                     {% endfor %}
@@ -107,11 +107,11 @@
                     <div class="row text-center">
                         <div class="col-6">
                             <div class="h5 mb-1">300</div>
-                            <div class="small text-muted">Total Values</div>
+                            <div class="small text-muted">Valores Totales</div>
                         </div>
                         <div class="col-6">
                             <div class="h5 mb-1">10</div>
-                            <div class="small text-muted">Unique Digits</div>
+                            <div class="small text-muted">Dígitos Únicos</div>
                         </div>
                     </div>
                 </div>
@@ -128,16 +128,16 @@
             <div class="card-header bg-white border-0 pb-0">
                 <h5 class="card-title mb-0">
                     <i data-feather="minus" class="me-2"></i>
-                    Row Frequency Analysis
+                    Análisis de Frecuencia por Fila
                 </h5>
-                <p class="text-muted small mb-0">Frequency count of each digit (0-9) per row</p>
+                <p class="text-muted small mb-0">Conteo de frecuencia de cada dígito (0-9) por fila</p>
             </div>
             <div class="card-body">
                 <div class="table-responsive" style="max-height: 600px;">
                     <table class="table table-sm table-hover mb-0">
                         <thead class="table-light sticky-top">
                             <tr>
-                                <th>Row</th>
+                                <th>Fila</th>
                                 {% for digit in range(10) %}
                                 <th class="text-center">{{ digit }}</th>
                                 {% endfor %}
@@ -167,16 +167,16 @@
             <div class="card-header bg-white border-0 pb-0">
                 <h5 class="card-title mb-0">
                     <i data-feather="more-vertical" class="me-2"></i>
-                    Column Frequency Analysis
+                    Análisis de Frecuencia por Columna
                 </h5>
-                <p class="text-muted small mb-0">Frequency count of each digit (0-9) per column</p>
+                <p class="text-muted small mb-0">Conteo de frecuencia de cada dígito (0-9) por columna</p>
             </div>
             <div class="card-body">
                 <div class="table-responsive">
                     <table class="table table-sm table-hover mb-0">
                         <thead class="table-light">
                             <tr>
-                                <th>Column</th>
+                                <th>Columna</th>
                                 {% for digit in range(10) %}
                                 <th class="text-center">{{ digit }}</th>
                                 {% endfor %}
